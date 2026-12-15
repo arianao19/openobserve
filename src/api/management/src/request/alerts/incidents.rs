@@ -2114,7 +2114,7 @@ pub async fn get_incident_rca_live_stream(
     ),
     extensions(
         ("x-o2-ratelimit" = json!({"module": "Alerts", "operation": "get"})),
-        ("x-o2-mcp" = json!({"enabled": true, "description": "Get the event timeline of an incident", "category": "alerts"}))
+        ("x-o2-mcp" = json!({"enabled": true, "readOnlyHint": true, "description": "Get the event timeline of an incident", "category": "alerts"}))
     )
 )]
 pub async fn get_incident_events(
