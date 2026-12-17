@@ -340,6 +340,7 @@ mod m20261231_000018_create_push_relay_registration;
 mod m20261231_000019_add_devices_to_oncall_response_events;
 mod m20261231_000020_add_expiry_reminded_for_to_mobile_sessions;
 mod m20261231_000021_add_relay_min_protocol_to_push_relay_registration;
+mod m20261231_000022_end_password_sessions;
 /// Shared body of the two `folder_id` migrations above; not a migration itself.
 mod workflow_folder_id;
 
@@ -1145,6 +1146,7 @@ impl MigratorTrait for Migrator {
             Box::new(m20261231_000019_add_devices_to_oncall_response_events::Migration),
             Box::new(m20261231_000020_add_expiry_reminded_for_to_mobile_sessions::Migration),
             Box::new(m20261231_000021_add_relay_min_protocol_to_push_relay_registration::Migration),
+            Box::new(m20261231_000022_end_password_sessions::Migration),
         ]
     }
 }
@@ -1349,6 +1351,7 @@ mod tests {
             206,
             "m20261231_000021_add_relay_min_protocol_to_push_relay_registration",
         ),
+        (207, "m20261231_000022_end_password_sessions"),
     ];
 
     // Two branches that each claim the next version merge cleanly, so a reused number must fail
